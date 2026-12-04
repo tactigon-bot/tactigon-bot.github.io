@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactigon vs hybone</title>
+<style>
+/* Everything here is lc-* and scoped to #lc-app: replay-embed.js injects Showdown's battle.css
+   globally, which already styles .turn, .win, .battle and friends. */
+:root{--bg:#f5f6f8;--card:#fff;--line:#dfe3ea;--ink:#1f2430;--ink2:#5a6070;--muted:#8a90a0;--head:#2b3a55;
+  --win:#2f7d55;--lose:#b5473a;--series:#3a6ea5;--grid:#e8ebf0;--mid:#c3c8d2;--hl:#eef3fa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d2129;--line:#2e3440;--ink:#e6e9ef;
+  --ink2:#b4bac6;--muted:#8a90a0;--head:#1b2333;--win:#5fbf8a;--lose:#e07a6c;--series:#7fb0e6;--grid:#2a2f3a;--mid:#4a5160;--hl:#24303f}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1d2129;--line:#2e3440;--ink:#e6e9ef;--ink2:#b4bac6;--muted:#8a90a0;--head:#1b2333;
+  --win:#5fbf8a;--lose:#e07a6c;--series:#7fb0e6;--grid:#2a2f3a;--mid:#4a5160;--hl:#24303f}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+#lc-head{padding:12px 20px;background:var(--head);color:#fff}
+#lc-head h1{margin:0;font-size:16px;font-weight:600}
+#lc-head p{margin:2px 0 0;opacity:.75;font-size:13px}
+#lc-head a{color:#cfe0ff}
+#lc-app .lc-split{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;padding:18px}
+#lc-app .lc-left{flex:0 0 640px;max-width:100%;overflow:hidden}
+#lc-app .lc-panel{flex:1 1 380px;min-width:300px;max-width:480px;position:sticky;top:18px}
+#lc-app .lc-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+#lc-app .lc-card h3{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+#lc-app .lc-big{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.1}
+#lc-app .lc-big small{display:block;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#lc-app .lc-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#lc-app .lc-delta{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+#lc-app table{width:100%;border-collapse:collapse;margin-top:8px}
+#lc-app th{text-align:left;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:2px 0;letter-spacing:.04em}
+#lc-app td{padding:4px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#lc-app td.n,#lc-app th.n{text-align:right;width:64px}
+#lc-app tr.lc-pick td{color:var(--ink);font-weight:600}
+#lc-app .lc-bar{display:inline-block;height:6px;border-radius:3px;background:var(--series);vertical-align:middle;margin-left:6px;opacity:.75}
+#lc-app .lc-note{margin-top:8px;font-size:12px;color:var(--ink2);background:var(--hl);border-radius:5px;padding:5px 8px}
+#lc-app .lc-idle{color:var(--muted);font-size:13px}
+#lc-app svg{display:block;width:100%;height:auto;overflow:visible}
+#lc-app svg text{fill:var(--muted);font-size:10px;font-family:inherit}
+#lc-tip{position:fixed;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+  padding:5px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:10;font-variant-numeric:tabular-nums}
+#lc-offline{display:none;margin:12px 18px 0;padding:10px 14px;background:var(--card);border:1px solid var(--lose);border-radius:6px;color:var(--lose);font-size:13px}
+#lc-head p{overflow-wrap:anywhere}
+@media (max-width:700px){#lc-app .lc-split{padding:16px;gap:14px}#lc-app .lc-left{flex:1 1 100%;overflow-x:auto}
+  #lc-app .lc-panel{position:static;flex:1 1 100%;min-width:0;max-width:none}#lc-head{padding:12px 16px}}
+</style></head><body>
+<div id="lc-head"><h1>Tactigon vs hybone</h1><p>battle-gen5lc-2723832796 · won · 20 turns · Tactigon v12 · <a href="index.html">all games</a></p></div>
+<div id="lc-offline">The Showdown replay player could not be loaded (it comes from play.pokemonshowdown.com), so the panel can't follow the turn. The chart still works.</div>
+<div id="lc-app"><div class="lc-split">
+  <div class="lc-left"><div class="wrapper replay-wrapper" style="width:640px;max-width:100%">
+    <input type="hidden" name="replayid" value="battle-gen5lc-2723832796" />
+    <div class="battle"></div><div class="battle-log"></div>
+    <div class="replay-controls"></div><div class="replay-controls-2"></div>
+    <script type="text/plain" class="battle-log-data">>battle-gen5lc-2723832796
+|init|battle
+|title|hybone vs. Tactigon
+|t:|1796370778
+|gametype|singles
+|player|p1|hybone|#uplxivvoidvillains|
+|player|p2|Tactigon|170|
+|gen|5
+|tier|[Gen 5] LC
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Items Clause: Evasion items are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Pomeg Glitch Clause: Gen 3 Pokemon at level 5+ can have any of their level-up moves.
+|rule|Sleep Moves Clause: Sleep-inducing moves are banned
+|clearpoke
+|poke|p1|Diglett, L5, M|item
+|poke|p1|Gastly, L5, M|item
+|poke|p1|Chinchou, L5, M|item
+|poke|p1|Vullaby, L5, F|item
+|poke|p1|Natu, L5, F|item
+|poke|p1|Larvesta, L5, M|item
+|poke|p2|Diglett, L5, F|item
+|poke|p2|Pawniard, L5, F|item
+|poke|p2|Porygon, L5|item
+|poke|p2|Staryu, L5|item
+|poke|p2|Ferroseed, L5, M|item
+|poke|p2|Frillish, L5, M|item
+|teampreview
+|html|<a href="view-help-request--appeal" class="button">Get help with this<\/a>
+|error|You are locked due to your proxy / VPN and can't talk in chat.
+|
+|t:|1796370785
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Larvesta|Larvesta, L5, M|100/100
+|switch|p2a: Frillish|Frillish, L5, M|25/25
+|turn|1
+|
+|t:|1796370788
+|move|p1a: Larvesta|U-turn|p2a: Frillish
+|-resisted|p2a: Frillish
+|-damage|p2a: Frillish|21/25
+|
+|t:|1796370792
+|switch|p1a: Chinchou|Chinchou, L5, M|100/100|[from] U-turn
+|move|p2a: Frillish|Scald|p1a: Chinchou
+|-resisted|p1a: Chinchou
+|-crit|p1a: Chinchou
+|-damage|p1a: Chinchou|68/100
+|-status|p1a: Chinchou|brn
+|
+|-damage|p1a: Chinchou|56/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1796370801
+|switch|p2a: Ferroseed|Ferroseed, L5, M|23/23
+|move|p1a: Chinchou|Hydro Pump|p2a: Ferroseed|[miss]
+|-miss|p1a: Chinchou|p2a: Ferroseed
+|
+|-damage|p1a: Chinchou|44/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1796370806
+|move|p1a: Chinchou|Volt Switch|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-crit|p2a: Ferroseed
+|-damage|p2a: Ferroseed|17/23
+|
+|t:|1796370808
+|switch|p1a: Natu|Natu, L5, F|100/100|[from] Volt Switch
+|move|p2a: Ferroseed|Giga Drain|p1a: Natu
+|-resisted|p1a: Natu
+|-damage|p1a: Natu|87/100
+|-heal|p2a: Ferroseed|19/23|[from] drain|[of] p1a: Natu
+|
+|upkeep
+|turn|4
+|
+|t:|1796370816
+|switch|p2a: Frillish|Frillish, L5, M|21/25
+|move|p1a: Natu|U-turn|p2a: Frillish
+|-resisted|p2a: Frillish
+|-damage|p2a: Frillish|20/25
+|
+|t:|1796370821
+|switch|p1a: Gastly|Gastly, L5, M|100/100|[from] U-turn
+|
+|upkeep
+|turn|5
+|
+|t:|1796370827
+|switch|p2a: Ferroseed|Ferroseed, L5, M|19/23
+|move|p1a: Gastly|Sludge Bomb|p2a: Ferroseed
+|-immune|p2a: Ferroseed
+|
+|upkeep
+|turn|6
+|
+|t:|1796370830
+|switch|p2a: Pawniard|Pawniard, L5, F|21/21
+|move|p1a: Gastly|Hidden Power|p2a: Pawniard
+|-supereffective|p2a: Pawniard
+|-damage|p2a: Pawniard|0 fnt
+|faint|p2a: Pawniard
+|-damage|p1a: Gastly|95/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1796370830
+|switch|p2a: Staryu|Staryu, L5|19/19
+|turn|7
+|
+|t:|1796370840
+|switch|p1a: Vullaby|Vullaby, L5, F|100/100
+|move|p2a: Staryu|Hydro Pump|p1a: Vullaby
+|-damage|p1a: Vullaby|48/100
+|
+|upkeep
+|turn|8
+|
+|t:|1796370847
+|move|p2a: Staryu|Hydro Pump|p1a: Vullaby
+|-damage|p1a: Vullaby|0 fnt
+|faint|p1a: Vullaby
+|
+|upkeep
+|
+|t:|1796370852
+|switch|p1a: Chinchou|Chinchou, L5, M|44/100 brn
+|turn|9
+|
+|t:|1796370855
+|switch|p2a: Ferroseed|Ferroseed, L5, M|19/23
+|move|p1a: Chinchou|Hydro Pump|p2a: Ferroseed|[miss]
+|-miss|p1a: Chinchou|p2a: Ferroseed
+|
+|-damage|p1a: Chinchou|32/100 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1796370860
+|move|p1a: Chinchou|Volt Switch|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-damage|p2a: Ferroseed|16/23
+|
+|t:|1796370863
+|switch|p1a: Natu|Natu, L5, F|87/100|[from] Volt Switch
+|move|p2a: Ferroseed|Giga Drain|p1a: Natu
+|-resisted|p1a: Natu
+|-damage|p1a: Natu|74/100
+|-heal|p2a: Ferroseed|18/23|[from] drain|[of] p1a: Natu
+|
+|upkeep
+|turn|11
+|
+|t:|1796370870
+|switch|p2a: Porygon|Porygon, L5|25/25
+|-ability|p2a: Porygon|Magic Bounce|Trace|[from] ability: Trace|[of] p1a: Natu
+|move|p1a: Natu|Psychic|p2a: Porygon
+|-damage|p2a: Porygon|19/25
+|
+|upkeep
+|turn|12
+|
+|t:|1796370876
+|move|p1a: Natu|Thunder Wave|p2a: Porygon
+|move|p2a: Porygon|Thunder Wave|p1a: Natu|[from] ability: Magic Bounce
+|-status|p1a: Natu|par
+|move|p2a: Porygon|Recover|p2a: Porygon
+|-heal|p2a: Porygon|25/25
+|
+|upkeep
+|turn|13
+|
+|t:|1796370884
+|move|p2a: Porygon|Hidden Power|p1a: Natu
+|-crit|p1a: Natu
+|-damage|p1a: Natu|31/100 par
+|cant|p1a: Natu|par
+|
+|upkeep
+|turn|14
+|
+|t:|1796370893
+|move|p2a: Porygon|Hidden Power|p1a: Natu
+|-damage|p1a: Natu|9/100 par
+|cant|p1a: Natu|par
+|
+|upkeep
+|turn|15
+|
+|t:|1796370899
+|move|p2a: Porygon|Hidden Power|p1a: Natu
+|-damage|p1a: Natu|0 fnt
+|faint|p1a: Natu
+|
+|upkeep
+|
+|t:|1796370903
+|switch|p1a: Chinchou|Chinchou, L5, M|32/100 brn
+|turn|16
+|
+|t:|1796370909
+|switch|p2a: Ferroseed|Ferroseed, L5, M|18/23
+|move|p1a: Chinchou|Hydro Pump|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-damage|p2a: Ferroseed|14/23
+|
+|-damage|p1a: Chinchou|20/100 brn|[from] brn
+|upkeep
+|turn|17
+|
+|t:|1796370911
+|move|p1a: Chinchou|Volt Switch|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-damage|p2a: Ferroseed|11/23
+|
+|t:|1796370914
+|switch|p1a: Larvesta|Larvesta, L5, M|100/100|[from] Volt Switch
+|move|p2a: Ferroseed|Stealth Rock|p1a: Larvesta
+|-sidestart|p1: hybone|move: Stealth Rock
+|
+|upkeep
+|turn|18
+|
+|t:|1796370919
+|move|p1a: Larvesta|Wild Charge|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-damage|p2a: Ferroseed|9/23
+|-damage|p1a: Larvesta|92/100|[from] ability: Iron Barbs|[of] p2a: Ferroseed
+|-damage|p1a: Larvesta|87/100|[from] Recoil
+|move|p2a: Ferroseed|Thunder Wave|p1a: Larvesta
+|-status|p1a: Larvesta|par
+|
+|upkeep
+|turn|19
+|
+|t:|1796370922
+|move|p2a: Ferroseed|Spikes|p1a: Larvesta
+|-sidestart|p1: hybone|Spikes
+|move|p1a: Larvesta|Wild Charge|p2a: Ferroseed
+|-resisted|p2a: Ferroseed
+|-damage|p2a: Ferroseed|6/23
+|-damage|p1a: Larvesta|79/100 par|[from] ability: Iron Barbs|[of] p2a: Ferroseed
+|-damage|p1a: Larvesta|74/100 par|[from] Recoil
+|
+|upkeep
+|turn|20
+|-message|hybone forfeited.
+|
+|win|Tactigon</script>
+  </div></div>
+  <aside class="lc-panel">
+    <div class="lc-card"><h3>Win chance over the game</h3><div id="lc-chart"></div></div>
+    <div class="lc-card" id="lc-turn"><div class="lc-idle">Press play: the bot's view of each turn appears here as the replay advances. Click the chart to jump to a turn.</div></div>
+  </aside>
+</div></div>
+<div id="lc-tip"></div>
+<script>
+var G = {"room": "battle-gen5lc-2723832796", "me": "Tactigon", "side": "p2", "foe": "hybone", "result": "won", "turns": 20, "decisions": [{"turn": 1, "choice": "move 1", "options": [["Scald", 100], ["Recover", 0], ["Hidden Power Fire 70", 0], ["Will-O-Wisp", 0]], "win": 78, "notes": []}, {"turn": 2, "choice": "switch 4", "options": [["switch Ferroseed", 51], ["Scald", 20], ["switch Porygon", 16], ["Recover", 11]], "win": 82, "notes": []}, {"turn": 3, "choice": "move 1", "options": [["Giga Drain", 56], ["switch Diglett", 18], ["switch Porygon", 14], ["switch Frillish", 5]], "win": 84, "notes": []}, {"turn": 4, "choice": "switch 4", "options": [["switch Frillish", 51], ["Giga Drain", 26], ["Stealth Rock", 19], ["switch Porygon", 2]], "win": 84, "notes": []}, {"turn": 5, "choice": "switch 4", "options": [["switch Ferroseed", 99], ["switch Porygon", 0], ["switch Pawniard", 0], ["Scald", 0]], "win": 84, "notes": []}, {"turn": 6, "choice": "switch 5", "options": [["switch Pawniard", 55], ["switch Staryu", 22], ["switch Frillish", 10], ["Giga Drain", 5]], "win": 85, "notes": []}, {"turn": 7, "choice": "switch 6", "options": [["switch Staryu", 100], ["switch Diglett", 0], ["switch Ferroseed", 0], ["switch Porygon", 0]], "win": 60, "notes": []}, {"turn": 7, "choice": "move 1", "options": [["Hydro Pump", 100], ["Thunderbolt", 0], ["switch Ferroseed", 0], ["Recover", 0]], "win": 59, "notes": []}, {"turn": 8, "choice": "move 1", "options": [["Hydro Pump", 99], ["Thunderbolt", 1], ["switch Ferroseed", 0], ["switch Frillish", 0]], "win": 68, "notes": []}, {"turn": 9, "choice": "switch 5", "options": [["switch Ferroseed", 70], ["switch Porygon", 26], ["switch Diglett", 2], ["switch Frillish", 1]], "win": 77, "notes": []}, {"turn": 10, "choice": "move 1", "options": [["Giga Drain", 74], ["Stealth Rock", 11], ["switch Diglett", 11], ["switch Porygon", 2]], "win": 82, "notes": []}, {"turn": 11, "choice": "switch 3", "options": [["switch Porygon", 43], ["switch Frillish", 39], ["Giga Drain", 9], ["switch Staryu", 5]], "win": 80, "notes": []}, {"turn": 12, "choice": "move 4", "options": [["Recover", 90], ["Hidden Power Fire 70", 8], ["Thunderbolt", 2], ["Toxic", 0]], "win": 79, "notes": []}, {"turn": 13, "choice": "move 2", "options": [["Hidden Power Fire 70", 93], ["Thunderbolt", 3], ["switch Staryu", 2], ["switch Frillish", 1]], "win": 88, "notes": []}, {"turn": 14, "choice": "move 2", "options": [["Hidden Power Fire 70", 85], ["Thunderbolt", 11], ["switch Staryu", 2], ["switch Frillish", 1]], "win": 91, "notes": []}, {"turn": 15, "choice": "move 2", "options": [["Hidden Power Fire 70", 85], ["Thunderbolt", 13], ["switch Ferroseed", 0], ["Recover", 0]], "win": 91, "notes": []}, {"turn": 16, "choice": "switch 3", "options": [["switch Ferroseed", 81], ["Hidden Power Fire 70", 13], ["switch Diglett", 5], ["Toxic", 0]], "win": 92, "notes": []}, {"turn": 17, "choice": "move 2", "options": [["Stealth Rock", 100], ["Spikes", 0], ["Giga Drain", 0], ["switch Diglett", 0]], "win": 91, "notes": []}, {"turn": 18, "choice": "move 3", "options": [["Thunder Wave", 42], ["switch Frillish", 20], ["Spikes", 20], ["Giga Drain", 16]], "win": 94, "notes": []}, {"turn": 19, "choice": "move 4", "options": [["Spikes", 70], ["switch Frillish", 26], ["switch Staryu", 2], ["Giga Drain", 2]], "win": 94, "notes": []}, {"turn": 20, "choice": "switch 4", "options": [["switch Frillish", 57], ["Spikes", 30], ["switch Staryu", 7], ["Giga Drain", 4]], "win": 95, "notes": []}]};
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var byTurn = {};
+  G.decisions.forEach(function (d) { (byTurn[d.turn] = byTurn[d.turn] || []).push(d); });
+  // one point per turn: the decision at the start of the turn (forced switches come later in it)
+  var pts = Object.keys(byTurn).map(Number).sort(function (a, b) { return a - b; })
+    .map(function (t) { return {t: t, w: byTurn[t][0].win}; }).filter(function (p) { return p.w !== null; });
+  var final = G.result === 'won' ? 100 : G.result === 'lost' ? 0 : 50;
+  var W = 440, H = 170, L = 30, R = 8, T = 8, B = 22;
+  var maxT = Math.max(G.turns, pts.length ? pts[pts.length - 1].t : 1, 1);
+  var x = function (t) { return L + (W - L - R) * (t - 1) / Math.max(maxT - 1, 1); };
+  var y = function (w) { return T + (H - T - B) * (1 - w / 100); };
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+    'aria-label': 'Bot win chance by turn, ending in a ' + G.result});
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 50 ? 'var(--mid)' : 'var(--grid)',
+      'stroke-width': 1, 'stroke-dasharray': v === 50 ? '3 3' : ''}, svg);
+    el('text', {x: L - 6, y: y(v) + 3, 'text-anchor': 'end'}, svg).textContent = v + '%';
+  });
+  var step = Math.max(1, Math.ceil(maxT / 8));
+  for (var t = 1; t <= maxT; t += step) el('text', {x: x(t), y: H - 6, 'text-anchor': 'middle'}, svg).textContent = t;
+  if (pts.length) {
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(p.t).toFixed(1) + ' ' + y(p.w).toFixed(1); }).join(' ');
+    el('path', {d: d, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+    var last = pts[pts.length - 1];
+    el('line', {x1: x(last.t), y1: y(last.w), x2: x(maxT), y2: y(final), stroke: 'var(--series)', 'stroke-width': 2,
+      'stroke-dasharray': '2 3', opacity: .6}, svg);
+    el('circle', {cx: x(maxT), cy: y(final), r: 4, fill: G.result === 'won' ? 'var(--win)' : G.result === 'lost' ? 'var(--lose)' : 'var(--mid)',
+      stroke: 'var(--card)', 'stroke-width': 2}, svg);
+  }
+  var cursor = el('line', {y1: T, y2: H - B, stroke: 'var(--ink2)', 'stroke-width': 1, opacity: 0}, svg);
+  var dot = el('circle', {r: 4.5, fill: 'var(--series)', stroke: 'var(--card)', 'stroke-width': 2, opacity: 0}, svg);
+  var hit = el('rect', {x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent', style: 'cursor:pointer'}, svg);
+  document.getElementById('lc-chart').appendChild(svg);
+  var tip = document.getElementById('lc-tip');
+  function nearest(ev) {
+    var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, best = null;
+    pts.forEach(function (p) { if (!best || Math.abs(x(p.t) - px) < Math.abs(x(best.t) - px)) best = p; });
+    return best;
+  }
+  hit.addEventListener('mousemove', function (ev) {
+    var p = nearest(ev); if (!p) return;
+    tip.style.display = 'block'; tip.style.left = (ev.clientX + 12) + 'px'; tip.style.top = (ev.clientY - 28) + 'px';
+    tip.textContent = 'Turn ' + p.t + ': ' + p.w + '% win chance';
+  });
+  hit.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  hit.addEventListener('click', function (ev) {
+    var p = nearest(ev); if (!p) return;
+    var b = window.Replays && window.Replays.battle;
+    if (b) { try { b.seekTurn(p.t); } catch (e) {} }
+    show(p.t, true);
+  });
+
+  var panel = document.getElementById('lc-turn'), current = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function show(turn, force) {
+    var t = null;
+    Object.keys(byTurn).map(Number).forEach(function (k) { if (k <= turn) t = k; });
+    if (t === current && !force) return;
+    current = t;
+    if (t === null) { cursor.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); return; }
+    var p = pts.filter(function (q) { return q.t === t; })[0];
+    cursor.setAttribute('x1', x(t)); cursor.setAttribute('x2', x(t)); cursor.setAttribute('opacity', .35);
+    if (p) { dot.setAttribute('cx', x(t)); dot.setAttribute('cy', y(p.w)); dot.setAttribute('opacity', 1); }
+    var prev = pts.filter(function (q) { return q.t < t; }).pop();
+    var html = '';
+    byTurn[t].forEach(function (d, i) {
+      var delta = (i === 0 && prev && d.win !== null) ? d.win - prev.w : null;
+      html += '<h3>Turn ' + t + (i ? ' · forced switch' : '') + '</h3><div class="lc-row"><div class="lc-big">' +
+        (d.win === null ? '–' : d.win + '%') + '<small>win chance</small></div>' +
+        (delta !== null ? '<div class="lc-delta">' + (delta >= 0 ? '+' : '') + delta + ' pts vs turn ' + prev.t + '</div>' : '') + '</div>';
+      if (d.options.length) {
+        html += '<table><thead><tr><th>option</th><th class="n">preference</th></tr></thead><tbody>';
+        d.options.forEach(function (o, j) {
+          html += '<tr' + (j === 0 ? ' class="lc-pick"' : '') + '><td>' + esc(o[0]) + '</td><td class="n">' + o[1] +
+            '%<span class="lc-bar" style="width:' + Math.round(o[1] * 0.3) + 'px"></span></td></tr>';
+        });
+        html += '</tbody></table>';
+      }
+      d.notes.forEach(function (n) { html += '<div class="lc-note">' + esc(n) + '</div>'; });
+      if (i < byTurn[t].length - 1) html += '<div style="height:12px"></div>';
+    });
+    panel.innerHTML = html;
+  }
+  var tries = 0, swapped = false;
+  (function hook() {
+    var b = window.Replays && window.Replays.battle;
+    if (!b) {
+      if (++tries > 40) document.getElementById('lc-offline').style.display = 'block';
+      return setTimeout(hook, 250);
+    }
+    if (G.side === 'p2' && !swapped) {  // show the battle from the bot's side
+      swapped = true;
+      try { window.Replays.switchViewpoint(); } catch (e) { try { b.switchViewpoint(); } catch (e2) {} }
+    }
+    var m = /turn=(\d+)/.exec(location.hash);  // links like page.html#turn=12 open at that turn
+    if (m) { try { b.seekTurn(+m[1]); } catch (e) {} }
+    setInterval(function () { show(b.turn); }, 200);  // 'turn' events are suppressed while seeking
+    show(b.turn);
+  })();
+})();
+</script>
+<script>
+  var daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24);
+  document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"><\/script>');
+</script>
+</body></html>
