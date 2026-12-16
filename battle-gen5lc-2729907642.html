@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactigon vs adxcxzc</title>
+<style>
+/* Everything here is lc-* and scoped to #lc-app: replay-embed.js injects Showdown's battle.css
+   globally, which already styles .turn, .win, .battle and friends. */
+:root{--bg:#f5f6f8;--card:#fff;--line:#dfe3ea;--ink:#1f2430;--ink2:#5a6070;--muted:#8a90a0;--head:#2b3a55;
+  --win:#2f7d55;--lose:#b5473a;--series:#3a6ea5;--grid:#e8ebf0;--mid:#c3c8d2;--hl:#eef3fa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d2129;--line:#2e3440;--ink:#e6e9ef;
+  --ink2:#b4bac6;--muted:#8a90a0;--head:#1b2333;--win:#5fbf8a;--lose:#e07a6c;--series:#7fb0e6;--grid:#2a2f3a;--mid:#4a5160;--hl:#24303f}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1d2129;--line:#2e3440;--ink:#e6e9ef;--ink2:#b4bac6;--muted:#8a90a0;--head:#1b2333;
+  --win:#5fbf8a;--lose:#e07a6c;--series:#7fb0e6;--grid:#2a2f3a;--mid:#4a5160;--hl:#24303f}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+#lc-head{padding:12px 20px;background:var(--head);color:#fff}
+#lc-head h1{margin:0;font-size:16px;font-weight:600}
+#lc-head p{margin:2px 0 0;opacity:.75;font-size:13px}
+#lc-head a{color:#cfe0ff}
+#lc-app .lc-split{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;padding:18px}
+#lc-app .lc-left{flex:0 0 640px;max-width:100%;overflow:hidden}
+#lc-app .lc-panel{flex:1 1 380px;min-width:300px;max-width:480px;position:sticky;top:18px}
+#lc-app .lc-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+#lc-app .lc-card h3{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+#lc-app .lc-big{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.1}
+#lc-app .lc-big small{display:block;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#lc-app .lc-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#lc-app .lc-delta{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+#lc-app table{width:100%;border-collapse:collapse;margin-top:8px}
+#lc-app th{text-align:left;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:2px 0;letter-spacing:.04em}
+#lc-app td{padding:4px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#lc-app td.n,#lc-app th.n{text-align:right;width:64px}
+#lc-app tr.lc-pick td{color:var(--ink);font-weight:600}
+#lc-app .lc-bar{display:inline-block;height:6px;border-radius:3px;background:var(--series);vertical-align:middle;margin-left:6px;opacity:.75}
+#lc-app .lc-note{margin-top:8px;font-size:12px;color:var(--ink2);background:var(--hl);border-radius:5px;padding:5px 8px}
+#lc-app .lc-idle{color:var(--muted);font-size:13px}
+#lc-app svg{display:block;width:100%;height:auto;overflow:visible}
+#lc-app svg text{fill:var(--muted);font-size:10px;font-family:inherit}
+#lc-tip{position:fixed;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+  padding:5px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:10;font-variant-numeric:tabular-nums}
+#lc-offline{display:none;margin:12px 18px 0;padding:10px 14px;background:var(--card);border:1px solid var(--lose);border-radius:6px;color:var(--lose);font-size:13px}
+#lc-head p{overflow-wrap:anywhere}
+@media (max-width:700px){#lc-app .lc-split{padding:16px;gap:14px}#lc-app .lc-left{flex:1 1 100%;overflow-x:auto}
+  #lc-app .lc-panel{position:static;flex:1 1 100%;min-width:0;max-width:none}#lc-head{padding:12px 16px}}
+</style></head><body>
+<div id="lc-head"><h1>Tactigon vs adxcxzc</h1><p>battle-gen5lc-2729907642 · won · 30 turns · Tactigon v12 · <a href="index.html">all games</a></p></div>
+<div id="lc-offline">The Showdown replay player could not be loaded (it comes from play.pokemonshowdown.com), so the panel can't follow the turn. The chart still works.</div>
+<div id="lc-app"><div class="lc-split">
+  <div class="lc-left"><div class="wrapper replay-wrapper" style="width:640px;max-width:100%">
+    <input type="hidden" name="replayid" value="battle-gen5lc-2729907642" />
+    <div class="battle"></div><div class="battle-log"></div>
+    <div class="replay-controls"></div><div class="replay-controls-2"></div>
+    <script type="text/plain" class="battle-log-data">>battle-gen5lc-2729907642
+|init|battle
+|title|adxcxzc vs. Tactigon
+|t:|1797425370
+|gametype|singles
+|player|p1|adxcxzc|266|
+|player|p2|Tactigon|102|
+|gen|5
+|tier|[Gen 5] LC
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Endless Battle Clause: Forcing endless battles is banned
+|rule|Species Clause: Limit one of each Pokemon
+|rule|OHKO Clause: OHKO moves are banned
+|rule|Evasion Items Clause: Evasion items are banned
+|rule|Evasion Moves Clause: Evasion moves are banned
+|rule|Pomeg Glitch Clause: Gen 3 Pokemon at level 5+ can have any of their level-up moves.
+|rule|Sleep Moves Clause: Sleep-inducing moves are banned
+|clearpoke
+|poke|p1|Mienfoo, L5, M|item
+|poke|p1|Magnemite, L5|item
+|poke|p1|Ferroseed, L5, M|item
+|poke|p1|Shellder, L5, M|item
+|poke|p1|Gastly, L5, M|item
+|poke|p1|Drilbur, L5, F|item
+|poke|p2|Mienfoo, L5, F|item
+|poke|p2|Gastly, L5, M|item
+|poke|p2|Vullaby, L5, F|item
+|poke|p2|Drilbur, L5, M|item
+|poke|p2|Pawniard, L5, M|item
+|poke|p2|Porygon, L5|item
+|teampreview
+|html|<a href="view-help-request--appeal" class="button">Get help with this<\/a>
+|error|You are locked due to your proxy / VPN and can't talk in chat.
+|
+|t:|1797425393
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Mienfoo|Mienfoo, L5, M|100/100
+|switch|p2a: Drilbur|Drilbur, L5, M|23/23
+|-ability|p2a: Drilbur|Mold Breaker
+|turn|1
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by adxcxzc)
+|
+|t:|1797425398
+|switch|p2a: Mienfoo|Mienfoo, L5, F|23/23
+|move|p1a: Mienfoo|Knock Off|p2a: Mienfoo
+|-resisted|p2a: Mienfoo
+|-damage|p2a: Mienfoo|22/23
+|-enditem|p2a: Mienfoo|Eviolite|[from] move: Knock Off|[of] p1a: Mienfoo
+|
+|upkeep
+|turn|2
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425400
+|move|p2a: Mienfoo|Knock Off|p1a: Mienfoo
+|-resisted|p1a: Mienfoo
+|-damage|p1a: Mienfoo|96/100
+|-enditem|p1a: Mienfoo|Eviolite|[from] move: Knock Off|[of] p2a: Mienfoo
+|move|p1a: Mienfoo|High Jump Kick|p2a: Mienfoo
+|-damage|p2a: Mienfoo|6/23
+|
+|upkeep
+|turn|3
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425405
+|switch|p2a: Vullaby|Vullaby, L5, F|23/23
+|move|p1a: Mienfoo|High Jump Kick|p2a: Vullaby
+|-damage|p2a: Vullaby|11/23
+|-ability|p2a: Vullaby|Weak Armor|boost
+|-unboost|p2a: Vullaby|def|1
+|-boost|p2a: Vullaby|spe|1
+|
+|upkeep
+|turn|4
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425410
+|move|p2a: Vullaby|Air Slash|p1a: Mienfoo
+|-supereffective|p1a: Mienfoo
+|-damage|p1a: Mienfoo|5/100
+|cant|p1a: Mienfoo|flinch
+|
+|upkeep
+|turn|5
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425416
+|switch|p1a: Drilbur|Drilbur, L5, F|100/100
+|-ability|p1a: Drilbur|Mold Breaker
+|move|p2a: Vullaby|Dark Pulse|p1a: Drilbur
+|-damage|p1a: Drilbur|61/100
+|
+|upkeep
+|turn|6
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425418
+|move|p2a: Vullaby|Dark Pulse|p1a: Drilbur
+|-damage|p1a: Drilbur|22/100
+|cant|p1a: Drilbur|flinch
+|
+|upkeep
+|turn|7
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425425
+|switch|p1a: Magnemite|Magnemite, L5|100/100
+|move|p2a: Vullaby|Dark Pulse|p1a: Magnemite
+|-resisted|p1a: Magnemite
+|-crit|p1a: Magnemite
+|-damage|p1a: Magnemite|32/100
+|
+|upkeep
+|turn|8
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425431
+|move|p1a: Magnemite|Volt Switch|p2a: Vullaby
+|-supereffective|p2a: Vullaby
+|-damage|p2a: Vullaby|0 fnt
+|faint|p2a: Vullaby
+|
+|t:|1797425435
+|switch|p1a: Mienfoo|Mienfoo, L5, M|37/100|[from] Volt Switch
+|
+|upkeep
+|inactive|Time left: 300 sec this turn | 300 sec total | 10 sec grace
+|
+|t:|1797425435
+|switch|p2a: Gastly|Gastly, L5, M|20/20
+|turn|9
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425439
+|switch|p2a: Porygon|Porygon, L5|25/25
+|-ability|p2a: Porygon|Regenerator|Trace|[from] ability: Trace|[of] p1a: Mienfoo
+|switch|p1a: Ferroseed|Ferroseed, L5, M|100/100
+|
+|upkeep
+|turn|10
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425442
+|move|p2a: Porygon|Thunder Wave|p1a: Ferroseed
+|-status|p1a: Ferroseed|par
+|cant|p1a: Ferroseed|par
+|
+|upkeep
+|turn|11
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425446
+|switch|p2a: Mienfoo|Mienfoo, L5, F|13/23
+|move|p1a: Ferroseed|Thunder Wave|p2a: Mienfoo
+|-status|p2a: Mienfoo|par
+|
+|upkeep
+|turn|12
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425450
+|move|p2a: Mienfoo|U-turn|p1a: Ferroseed
+|-damage|p1a: Ferroseed|81/100 par
+|-damage|p2a: Mienfoo|11/23 par|[from] ability: Iron Barbs|[of] p1a: Ferroseed
+|inactive|Time left: 300 sec this turn | 300 sec total | 5 sec grace
+|
+|t:|1797425451
+|switch|p2a: Drilbur|Drilbur, L5, M|23/23|[from] U-turn
+|-ability|p2a: Drilbur|Mold Breaker
+|move|p1a: Ferroseed|Spikes|p2a: Drilbur
+|-sidestart|p2: Tactigon|Spikes
+|
+|upkeep
+|turn|13
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425458
+|move|p2a: Drilbur|Rapid Spin|p1a: Ferroseed
+|-resisted|p1a: Ferroseed
+|-damage|p1a: Ferroseed|77/100 par
+|-damage|p2a: Drilbur|21/23|[from] ability: Iron Barbs|[of] p1a: Ferroseed
+|-sideend|p2: Tactigon|Spikes|[from] move: Rapid Spin|[of] p2a: Drilbur
+|move|p1a: Ferroseed|Giga Drain|p2a: Drilbur
+|-supereffective|p2a: Drilbur
+|-damage|p2a: Drilbur|9/23
+|-heal|p1a: Ferroseed|100/100 par|[from] drain|[of] p2a: Drilbur
+|
+|upkeep
+|turn|14
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425461
+|move|p2a: Drilbur|Stealth Rock|p1a: Ferroseed
+|-sidestart|p1: adxcxzc|move: Stealth Rock
+|move|p1a: Ferroseed|Giga Drain|p2a: Drilbur
+|-supereffective|p2a: Drilbur
+|-damage|p2a: Drilbur|0 fnt
+|faint|p2a: Drilbur
+|
+|upkeep
+|inactive|Time left: 300 sec this turn | 300 sec total | 5 sec grace
+|
+|t:|1797425461
+|switch|p2a: Mienfoo|Mienfoo, L5, F|18/23 par
+|turn|15
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425465
+|move|p2a: Mienfoo|U-turn|p1a: Ferroseed
+|-damage|p1a: Ferroseed|81/100 par
+|-damage|p2a: Mienfoo|16/23 par|[from] ability: Iron Barbs|[of] p1a: Ferroseed
+|inactive|Time left: 300 sec this turn | 300 sec total | 5 sec grace
+|
+|t:|1797425466
+|switch|p2a: Porygon|Porygon, L5|25/25|[from] U-turn
+|-ability|p2a: Porygon|Iron Barbs|Trace|[from] ability: Trace|[of] p1a: Ferroseed
+|move|p1a: Ferroseed|Spikes|p2a: Porygon
+|-sidestart|p2: Tactigon|Spikes
+|
+|upkeep
+|turn|16
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425474
+|switch|p2a: Mienfoo|Mienfoo, L5, F|23/23 par
+|-damage|p2a: Mienfoo|21/23 par|[from] Spikes
+|move|p1a: Ferroseed|Thunder Wave|p2a: Mienfoo
+|-fail|p2a: Mienfoo|par
+|
+|upkeep
+|turn|17
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425476
+|move|p2a: Mienfoo|U-turn|p1a: Ferroseed
+|-damage|p1a: Ferroseed|62/100 par
+|-damage|p2a: Mienfoo|19/23 par|[from] ability: Iron Barbs|[of] p1a: Ferroseed
+|inactive|Time left: 300 sec this turn | 300 sec total | 5 sec grace
+|
+|t:|1797425477
+|switch|p2a: Porygon|Porygon, L5|25/25|[from] U-turn
+|-damage|p2a: Porygon|22/25|[from] Spikes
+|-ability|p2a: Porygon|Iron Barbs|Trace|[from] ability: Trace|[of] p1a: Ferroseed
+|move|p1a: Ferroseed|Spikes|p2a: Porygon
+|-sidestart|p2: Tactigon|Spikes
+|
+|upkeep
+|turn|18
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425481
+|move|p2a: Porygon|Ice Beam|p1a: Ferroseed
+|-damage|p1a: Ferroseed|39/100 par
+|cant|p1a: Ferroseed|par
+|
+|upkeep
+|turn|19
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425484
+|move|p2a: Porygon|Ice Beam|p1a: Ferroseed
+|-crit|p1a: Ferroseed
+|-damage|p1a: Ferroseed|0 fnt
+|faint|p1a: Ferroseed
+|
+|upkeep
+|
+|t:|1797425487
+|switch|p1a: Drilbur|Drilbur, L5, F|22/100
+|-damage|p1a: Drilbur|18/100|[from] Stealth Rock
+|-ability|p1a: Drilbur|Mold Breaker
+|turn|20
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425489
+|move|p1a: Drilbur|Stealth Rock|p2a: Porygon
+|-sidestart|p2: Tactigon|move: Stealth Rock
+|move|p2a: Porygon|Ice Beam|p1a: Drilbur
+|-supereffective|p1a: Drilbur
+|-damage|p1a: Drilbur|0 fnt
+|faint|p1a: Drilbur
+|
+|upkeep
+|
+|t:|1797425493
+|switch|p1a: Mienfoo|Mienfoo, L5, M|69/100
+|-damage|p1a: Mienfoo|64/100|[from] Stealth Rock
+|turn|21
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425495
+|switch|p2a: Gastly|Gastly, L5, M|20/20
+|-damage|p2a: Gastly|18/20|[from] Stealth Rock
+|move|p1a: Mienfoo|Knock Off|p2a: Gastly
+|-supereffective|p2a: Gastly
+|-damage|p2a: Gastly|14/20
+|-enditem|p2a: Gastly|Eviolite|[from] move: Knock Off|[of] p1a: Mienfoo
+|
+|upkeep
+|turn|22
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425500
+|switch|p1a: Magnemite|Magnemite, L5|32/100
+|-damage|p1a: Magnemite|27/100|[from] Stealth Rock
+|move|p2a: Gastly|Substitute|p2a: Gastly
+|-start|p2a: Gastly|Substitute
+|-damage|p2a: Gastly|9/20
+|
+|upkeep
+|turn|23
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425505
+|move|p1a: Magnemite|Volt Switch|p2a: Gastly
+|-end|p2a: Gastly|Substitute
+|
+|t:|1797425507
+|switch|p1a: Mienfoo|Mienfoo, L5, M|96/100|[from] Volt Switch
+|-damage|p1a: Mienfoo|91/100|[from] Stealth Rock
+|move|p2a: Gastly|Shadow Ball|p1a: Mienfoo
+|-damage|p1a: Mienfoo|37/100
+|
+|upkeep
+|turn|24
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425512
+|move|p2a: Gastly|Shadow Ball|p1a: Mienfoo
+|-damage|p1a: Mienfoo|0 fnt
+|faint|p1a: Mienfoo
+|
+|upkeep
+|
+|t:|1797425514
+|switch|p1a: Magnemite|Magnemite, L5|27/100
+|-damage|p1a: Magnemite|22/100|[from] Stealth Rock
+|turn|25
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425515
+|switch|p2a: Mienfoo|Mienfoo, L5, F|23/23 par
+|-damage|p2a: Mienfoo|20/23 par|[from] Spikes
+|-damage|p2a: Mienfoo|19/23 par|[from] Stealth Rock
+|move|p1a: Magnemite|Volt Switch|p2a: Mienfoo
+|-damage|p2a: Mienfoo|7/23 par
+|
+|t:|1797425518
+|switch|p1a: Gastly|Gastly, L5, M|100/100|[from] Volt Switch
+|-damage|p1a: Gastly|91/100|[from] Stealth Rock
+|
+|upkeep
+|turn|26
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425520
+|move|p1a: Gastly|Hidden Power|p2a: Mienfoo
+|-damage|p2a: Mienfoo|0 fnt
+|faint|p2a: Mienfoo
+|
+|upkeep
+|inactive|Time left: 300 sec this turn | 300 sec total | 5 sec grace
+|
+|t:|1797425521
+|switch|p2a: Gastly|Gastly, L5, M|9/20
+|-damage|p2a: Gastly|7/20|[from] Stealth Rock
+|turn|27
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425524
+|move|p2a: Gastly|Shadow Ball|p1a: Gastly
+|-supereffective|p1a: Gastly
+|-damage|p1a: Gastly|0 fnt
+|faint|p1a: Gastly
+|
+|upkeep
+|
+|t:|1797425526
+|switch|p1a: Magnemite|Magnemite, L5|22/100
+|-damage|p1a: Magnemite|16/100|[from] Stealth Rock
+|turn|28
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425531
+|move|p1a: Magnemite|Volt Switch|p2a: Gastly
+|-damage|p2a: Gastly|0 fnt
+|faint|p2a: Gastly
+|
+|t:|1797425534
+|switch|p1a: Shellder|Shellder, L5, M|100/100|[from] Volt Switch
+|-damage|p1a: Shellder|90/100|[from] Stealth Rock
+|
+|upkeep
+|inactive|Time left: 300 sec this turn | 300 sec total | 10 sec grace
+|
+|t:|1797425534
+|switch|p2a: Pawniard|Pawniard, L5, M|21/21
+|-damage|p2a: Pawniard|18/21|[from] Spikes
+|-damage|p2a: Pawniard|17/21|[from] Stealth Rock
+|turn|29
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425539
+|move|p2a: Pawniard|Swords Dance|p2a: Pawniard
+|-boost|p2a: Pawniard|atk|2
+|move|p1a: Shellder|Shell Smash|p1a: Shellder
+|-unboost|p1a: Shellder|def|1
+|-unboost|p1a: Shellder|spd|1
+|-boost|p1a: Shellder|atk|2
+|-boost|p1a: Shellder|spa|2
+|-boost|p1a: Shellder|spe|2
+|
+|upkeep
+|turn|30
+|inactive|Time left: 300 sec this turn | 300 sec total
+|
+|t:|1797425544
+|move|p1a: Shellder|Shell Smash|p1a: Shellder
+|-unboost|p1a: Shellder|def|1
+|-unboost|p1a: Shellder|spd|1
+|-boost|p1a: Shellder|atk|2
+|-boost|p1a: Shellder|spa|2
+|-boost|p1a: Shellder|spe|2
+|move|p2a: Pawniard|Iron Head|p1a: Shellder
+|-resisted|p1a: Shellder
+|-damage|p1a: Shellder|0 fnt
+|faint|p1a: Shellder
+|-damage|p2a: Pawniard|15/21|[from] item: Life Orb
+|
+|upkeep
+|-message|adxcxzc forfeited.
+|
+|win|Tactigon</script>
+  </div></div>
+  <aside class="lc-panel">
+    <div class="lc-card"><h3>Win chance over the game</h3><div id="lc-chart"></div></div>
+    <div class="lc-card" id="lc-turn"><div class="lc-idle">Press play: the bot's view of each turn appears here as the replay advances. Click the chart to jump to a turn.</div></div>
+  </aside>
+</div></div>
+<div id="lc-tip"></div>
+<script>
+var G = {"room": "battle-gen5lc-2729907642", "me": "Tactigon", "side": "p2", "foe": "adxcxzc", "result": "won", "turns": 30, "decisions": [{"turn": 1, "choice": "switch 2", "options": [["switch Mienfoo", 79], ["switch Gastly", 16], ["switch Vullaby", 4], ["Stealth Rock", 2]], "win": 51, "notes": []}, {"turn": 2, "choice": "move 1", "options": [["Knock Off", 87], ["Fake Out", 11], ["switch Gastly", 1], ["High Jump Kick", 0]], "win": 47, "notes": []}, {"turn": 3, "choice": "switch 3", "options": [["switch Gastly", 50], ["switch Vullaby", 47], ["U-turn", 1], ["switch Porygon", 0]], "win": 53, "notes": []}, {"turn": 4, "choice": "move 4", "options": [["Air Slash", 99], ["Roost", 1], ["Nasty Plot", 0], ["Dark Pulse", 0]], "win": 61, "notes": []}, {"turn": 5, "choice": "move 1", "options": [["Dark Pulse", 85], ["Air Slash", 15], ["Roost", 0], ["Nasty Plot", 0]], "win": 86, "notes": []}, {"turn": 6, "choice": "move 1", "options": [["Dark Pulse", 92], ["Roost", 5], ["Air Slash", 3], ["switch Mienfoo", 0]], "win": 57, "notes": []}, {"turn": 7, "choice": "move 1", "options": [["Dark Pulse", 49], ["Roost", 31], ["Air Slash", 20], ["Nasty Plot", 0]], "win": 72, "notes": []}, {"turn": 8, "choice": "move 1", "options": [["Dark Pulse", 92], ["switch Drilbur", 5], ["Roost", 2], ["Air Slash", 0]], "win": 65, "notes": []}, {"turn": 9, "choice": "switch 6", "options": [["switch Gastly", 56], ["switch Drilbur", 36], ["switch Mienfoo", 8], ["switch Pawniard", 0]], "win": 54, "notes": []}, {"turn": 9, "choice": "switch 4", "options": [["switch Porygon", 61], ["switch Mienfoo", 20], ["Will-O-Wisp", 11], ["Shadow Ball", 7]], "win": 54, "notes": []}, {"turn": 10, "choice": "move 3", "options": [["Thunder Wave", 79], ["switch Mienfoo", 16], ["Ice Beam", 5], ["switch Drilbur", 0]], "win": 45, "notes": []}, {"turn": 11, "choice": "switch 3", "options": [["switch Mienfoo", 76], ["switch Drilbur", 19], ["Ice Beam", 5], ["switch Pawniard", 0]], "win": 51, "notes": []}, {"turn": 12, "choice": "move 2", "options": [["U-turn", 91], ["High Jump Kick", 7], ["Knock Off", 1], ["switch Drilbur", 1]], "win": 52, "notes": []}, {"turn": 12, "choice": "switch 2", "options": [["switch Drilbur", 77], ["switch Porygon", 18], ["switch Pawniard", 5], ["switch Gastly", 0]], "win": 49, "notes": []}, {"turn": 13, "choice": "move 3", "options": [["Rapid Spin", 59], ["Stealth Rock", 26], ["Earthquake", 11], ["switch Mienfoo", 4]], "win": 53, "notes": []}, {"turn": 14, "choice": "move 4", "options": [["Stealth Rock", 99], ["Earthquake", 0], ["switch Mienfoo", 0], ["switch Porygon", 0]], "win": 41, "notes": []}, {"turn": 15, "choice": "switch 2", "options": [["switch Mienfoo", 100], ["switch Porygon", 0], ["switch Pawniard", 0], ["switch Gastly", 0]], "win": 40, "notes": []}, {"turn": 15, "choice": "move 2", "options": [["U-turn", 98], ["High Jump Kick", 1], ["Knock Off", 1], ["Fake Out", 0]], "win": 40, "notes": []}, {"turn": 15, "choice": "switch 3", "options": [["switch Porygon", 89], ["switch Pawniard", 11], ["switch Gastly", 0]], "win": 36, "notes": []}, {"turn": 16, "choice": "switch 3", "options": [["switch Mienfoo", 100], ["Ice Beam", 0], ["Thunder Wave", 0], ["Psychic", 0]], "win": 39, "notes": []}, {"turn": 17, "choice": "move 2", "options": [["U-turn", 96], ["High Jump Kick", 2], ["Knock Off", 2], ["Fake Out", 0]], "win": 41, "notes": []}, {"turn": 17, "choice": "switch 3", "options": [["switch Porygon", 81], ["switch Pawniard", 19], ["switch Gastly", 1]], "win": 37, "notes": []}, {"turn": 18, "choice": "move 1", "options": [["Ice Beam", 52], ["switch Mienfoo", 48], ["Recover", 0], ["Thunder Wave", 0]], "win": 37, "notes": []}, {"turn": 19, "choice": "move 1", "options": [["Ice Beam", 100], ["switch Mienfoo", 0], ["Recover", 0], ["Psychic", 0]], "win": 42, "notes": []}, {"turn": 20, "choice": "move 1", "options": [["Ice Beam", 92], ["Psychic", 4], ["Recover", 4], ["switch Mienfoo", 0]], "win": 62, "notes": []}, {"turn": 21, "choice": "switch 4", "options": [["switch Gastly", 100], ["Psychic", 0], ["Recover", 0], ["Ice Beam", 0]], "win": 59, "notes": []}, {"turn": 22, "choice": "move 2", "options": [["Substitute", 99], ["Shadow Ball", 1], ["Sludge Bomb", 0], ["Will-O-Wisp", 0]], "win": 60, "notes": []}, {"turn": 23, "choice": "move 1", "options": [["Shadow Ball", 100], ["Will-O-Wisp", 0], ["Sludge Bomb", 0], ["Substitute", 0]], "win": 64, "notes": []}, {"turn": 24, "choice": "move 1", "options": [["Shadow Ball", 65], ["Substitute", 35], ["Will-O-Wisp", 0], ["Sludge Bomb", 0]], "win": 59, "notes": []}, {"turn": 25, "choice": "switch 3", "options": [["switch Mienfoo", 67], ["Shadow Ball", 18], ["Sludge Bomb", 7], ["Will-O-Wisp", 6]], "win": 69, "notes": []}, {"turn": 26, "choice": "move 1", "options": [["Knock Off", 70], ["switch Gastly", 16], ["U-turn", 14], ["Fake Out", 0]], "win": 68, "notes": []}, {"turn": 27, "choice": "switch 3", "options": [["switch Gastly", 96], ["switch Porygon", 4], ["switch Pawniard", 0]], "win": 71, "notes": []}, {"turn": 27, "choice": "move 1", "options": [["Shadow Ball", 100], ["Substitute", 0], ["Will-O-Wisp", 0], ["switch Porygon", 0]], "win": 72, "notes": []}, {"turn": 28, "choice": "move 1", "options": [["Shadow Ball", 39], ["Will-O-Wisp", 27], ["Sludge Bomb", 22], ["Substitute", 11]], "win": 82, "notes": []}, {"turn": 29, "choice": "switch 5", "options": [["switch Pawniard", 85], ["switch Porygon", 15]], "win": 79, "notes": []}, {"turn": 29, "choice": "move 1", "options": [["Swords Dance", 99], ["Iron Head", 1], ["Sucker Punch", 0], ["Pursuit", 0]], "win": 81, "notes": []}, {"turn": 30, "choice": "move 3", "options": [["Iron Head", 44], ["Pursuit", 40], ["Sucker Punch", 13], ["Swords Dance", 3]], "win": 88, "notes": []}]};
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var byTurn = {};
+  G.decisions.forEach(function (d) { (byTurn[d.turn] = byTurn[d.turn] || []).push(d); });
+  // one point per turn: the decision at the start of the turn (forced switches come later in it)
+  var pts = Object.keys(byTurn).map(Number).sort(function (a, b) { return a - b; })
+    .map(function (t) { return {t: t, w: byTurn[t][0].win}; }).filter(function (p) { return p.w !== null; });
+  var final = G.result === 'won' ? 100 : G.result === 'lost' ? 0 : 50;
+  var W = 440, H = 170, L = 30, R = 8, T = 8, B = 22;
+  var maxT = Math.max(G.turns, pts.length ? pts[pts.length - 1].t : 1, 1);
+  var x = function (t) { return L + (W - L - R) * (t - 1) / Math.max(maxT - 1, 1); };
+  var y = function (w) { return T + (H - T - B) * (1 - w / 100); };
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+    'aria-label': 'Bot win chance by turn, ending in a ' + G.result});
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 50 ? 'var(--mid)' : 'var(--grid)',
+      'stroke-width': 1, 'stroke-dasharray': v === 50 ? '3 3' : ''}, svg);
+    el('text', {x: L - 6, y: y(v) + 3, 'text-anchor': 'end'}, svg).textContent = v + '%';
+  });
+  var step = Math.max(1, Math.ceil(maxT / 8));
+  for (var t = 1; t <= maxT; t += step) el('text', {x: x(t), y: H - 6, 'text-anchor': 'middle'}, svg).textContent = t;
+  if (pts.length) {
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(p.t).toFixed(1) + ' ' + y(p.w).toFixed(1); }).join(' ');
+    el('path', {d: d, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+    var last = pts[pts.length - 1];
+    el('line', {x1: x(last.t), y1: y(last.w), x2: x(maxT), y2: y(final), stroke: 'var(--series)', 'stroke-width': 2,
+      'stroke-dasharray': '2 3', opacity: .6}, svg);
+    el('circle', {cx: x(maxT), cy: y(final), r: 4, fill: G.result === 'won' ? 'var(--win)' : G.result === 'lost' ? 'var(--lose)' : 'var(--mid)',
+      stroke: 'var(--card)', 'stroke-width': 2}, svg);
+  }
+  var cursor = el('line', {y1: T, y2: H - B, stroke: 'var(--ink2)', 'stroke-width': 1, opacity: 0}, svg);
+  var dot = el('circle', {r: 4.5, fill: 'var(--series)', stroke: 'var(--card)', 'stroke-width': 2, opacity: 0}, svg);
+  var hit = el('rect', {x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent', style: 'cursor:pointer'}, svg);
+  document.getElementById('lc-chart').appendChild(svg);
+  var tip = document.getElementById('lc-tip');
+  function nearest(ev) {
+    var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, best = null;
+    pts.forEach(function (p) { if (!best || Math.abs(x(p.t) - px) < Math.abs(x(best.t) - px)) best = p; });
+    return best;
+  }
+  hit.addEventListener('mousemove', function (ev) {
+    var p = nearest(ev); if (!p) return;
+    tip.style.display = 'block'; tip.style.left = (ev.clientX + 12) + 'px'; tip.style.top = (ev.clientY - 28) + 'px';
+    tip.textContent = 'Turn ' + p.t + ': ' + p.w + '% win chance';
+  });
+  hit.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  hit.addEventListener('click', function (ev) {
+    var p = nearest(ev); if (!p) return;
+    var b = window.Replays && window.Replays.battle;
+    if (b) { try { b.seekTurn(p.t); } catch (e) {} }
+    show(p.t, true);
+  });
+
+  var panel = document.getElementById('lc-turn'), current = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function show(turn, force) {
+    var t = null;
+    Object.keys(byTurn).map(Number).forEach(function (k) { if (k <= turn) t = k; });
+    if (t === current && !force) return;
+    current = t;
+    if (t === null) { cursor.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); return; }
+    var p = pts.filter(function (q) { return q.t === t; })[0];
+    cursor.setAttribute('x1', x(t)); cursor.setAttribute('x2', x(t)); cursor.setAttribute('opacity', .35);
+    if (p) { dot.setAttribute('cx', x(t)); dot.setAttribute('cy', y(p.w)); dot.setAttribute('opacity', 1); }
+    var prev = pts.filter(function (q) { return q.t < t; }).pop();
+    var html = '';
+    byTurn[t].forEach(function (d, i) {
+      var delta = (i === 0 && prev && d.win !== null) ? d.win - prev.w : null;
+      html += '<h3>Turn ' + t + (i ? ' · forced switch' : '') + '</h3><div class="lc-row"><div class="lc-big">' +
+        (d.win === null ? '–' : d.win + '%') + '<small>win chance</small></div>' +
+        (delta !== null ? '<div class="lc-delta">' + (delta >= 0 ? '+' : '') + delta + ' pts vs turn ' + prev.t + '</div>' : '') + '</div>';
+      if (d.options.length) {
+        html += '<table><thead><tr><th>option</th><th class="n">preference</th></tr></thead><tbody>';
+        d.options.forEach(function (o, j) {
+          html += '<tr' + (j === 0 ? ' class="lc-pick"' : '') + '><td>' + esc(o[0]) + '</td><td class="n">' + o[1] +
+            '%<span class="lc-bar" style="width:' + Math.round(o[1] * 0.3) + 'px"></span></td></tr>';
+        });
+        html += '</tbody></table>';
+      }
+      d.notes.forEach(function (n) { html += '<div class="lc-note">' + esc(n) + '</div>'; });
+      if (i < byTurn[t].length - 1) html += '<div style="height:12px"></div>';
+    });
+    panel.innerHTML = html;
+  }
+  var tries = 0, swapped = false;
+  (function hook() {
+    var b = window.Replays && window.Replays.battle;
+    if (!b) {
+      if (++tries > 40) document.getElementById('lc-offline').style.display = 'block';
+      return setTimeout(hook, 250);
+    }
+    if (G.side === 'p2' && !swapped) {  // show the battle from the bot's side
+      swapped = true;
+      try { window.Replays.switchViewpoint(); } catch (e) { try { b.switchViewpoint(); } catch (e2) {} }
+    }
+    var m = /turn=(\d+)/.exec(location.hash);  // links like page.html#turn=12 open at that turn
+    if (m) { try { b.seekTurn(+m[1]); } catch (e) {} }
+    setInterval(function () { show(b.turn); }, 200);  // 'turn' events are suppressed while seeking
+    show(b.turn);
+  })();
+})();
+</script>
+<script>
+  var daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24);
+  document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"><\/script>');
+</script>
+</body></html>
